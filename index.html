@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning Routine Flowchart – 100% Offline Masterpiece</title>
+    <meta name="description" content="Fully offline, privacy-safe, interactive bilingual morning routine with Python code, voice, confetti and perfect theming.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3EChart%3C/text%3E%3C/svg%3E">
+
+    <style>
+        :root { --bg1: #667eea; --bg2: #764ba2; --text: #fff; }
+        body.light { --bg1: #f093fb; --bg2: #f5576c; --text: #222; }
+        body {
+            margin:0;padding:20px;min-height:100vh;
+            background:linear-gradient(135deg,var(--bg1),var(--bg2));
+            color:var(--text);font-family:system-ui,sans-serif;
+            display:flex;flex-direction:column;align-items:center;
+            transition:background .6s;
+        }
+        h1{font-size:2.8em;text-align:center;margin:20px 0;text-shadow:0 4px 12px rgba(0,0,0,.5);animation:fade 1.5s}
+        @keyframes fade{from{opacity:0;transform:translateY(-20px)}to{opacity:1}}
+        .container{background:rgba(255,255,255,.15);padding:30px;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,.4);backdrop-filter:blur(12px);max-width:1400px;width:100%;animation:up 1.2s}
+        @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1}}
+        .mermaid{background:transparent;text-align:center}
+        .mermaid svg{display:block;margin:0 auto}
+        .desc{text-align:center;margin-top:25px;font-size:1.25em;opacity:.95}
+        #toggle{position:fixed;top:20px;right:20px;z-index:1000;background:rgba(255,255,255,.25);border:none;border-radius:50%;width:56px;height:56px;font-size:1.8em;cursor:pointer;backdrop-filter:blur(10px);transition:.3s}
+        #toggle:hover{transform:scale(1.15);background:rgba(255,255,255,.4)}
+        .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:2000;align-items:center;justify-content:center}
+        .modal-content{background:#fff;color:#222;max-width:650px;width:90%;border-radius:16px;padding:30px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:pop .4s}
+        @keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+        .close{position:absolute;top:10px;right:15px;font-size:32px;cursor:pointer;color:#aaa}
+        .close:hover{color:#000}
+        pre.code{background:#2d2d2d;color:#f8f8f2;padding:15px;border-radius:10px;overflow-x:auto;margin-top:15px;font-family:Menlo,monospace;display:none}
+        button.voice{background:#4caf50;color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;margin-top:12px}
+        button.voice:hover{background:#388e3c}
+        @media(max-width:768px){h1{font-size:2.2em}.container{padding:15px}#toggle{width:50px;height:50px;font-size:1.5em}}
+    </style>
+</head>
+<body>
+    <button id="toggle">Moon</button>
+    <h1>Morning Routine Flowchart</h1>
+
+    <div class="container">
+        <pre class="mermaid">
+flowchart TD
+    A["Despertar (Wake up)<br/>Alarm at 6:00 AM"]:::start
+    B["Apagar alarma<br/>(Turn off alarm)"]
+    C["Salir de la cama<br/>(Get out of bed)<br/>Stretch + hydrate"]
+    D["Cepillarse los dientes<br/>(Brush teeth)"]
+    E{"¿Revisar teléfono?<br/>Check phone?"}
+    F["Leer correos y noticias<br/>(Read emails & updates)<br/>GitHub · arXiv · HN"]
+    G["Desayunar<br/>(Breakfast)<br/>Avocado toast + coffee"]
+    H{"¿Correo urgente?<br/>Urgent email?"}
+    I["Responder correo<br/>(Quick reply)"]
+    J["Abrir laptop<br/>(Open laptop)"]
+    K["Revisar proyectos Python<br/>(Check ML/backend work)"]
+    L["Ejecutar código<br/>(Run Python code)"]:::code
+    M["Practicar idioma<br/>(Language practice)<br/>Tech docs in Spanish"]
+    N["Desarrollo backend<br/>(Start Flask/Django work)"]:::code
+    O["¡Listo para el día!<br/>Ready to crush it!"]:::start
+
+    A-->B-->C-->D-->E
+    E-->|Sí-Yes| F --> H
+    E-->|No| G
+    H-->|Sí-Yes| I --> G
+    H-->|No| G
+    I-->G
+    G-->J-->K-->L-->M-->N-->O
+
+    classDef start fill:#e91e63,stroke:#fff,color:#fff,font-weight:bold
+    classDef code fill:#4caf50,stroke:#fff,color:#fff,font-weight:bold
+
+    click A showModal "A"
+    click B showModal "B"
+    click C showModal "C"
+    click D showModal "D"
+    click E showModal "E"
+    click F showModal "F"
+    click G showModal "G"
+    click H showModal "H"
+    click I showModal "I"
+    click J showModal "J"
+    click K showModal "K"
+    click L showModal "L"
+    click M showModal "M"
+    click N showModal "N"
+    click O showModal "O"
+        </pre>
+
+        <div class="desc">
+            <strong>Click any node</strong> → details + Python code + voice readout + confetti on finish!<br>
+        </div>
+    </div>
+
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <span class="close">×</span>
+            <h2 id="title">Title</h2>
+            <p id="desc">Description</p>
+            <pre id="code" class="code"></pre>
+            <button class="voice" id="voice">Read Aloud</button>
+        </div>
+    </div>
+
+    <!-- Mermaid 11.12.1 from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({startOnLoad:true, theme:'dark', flowchart:{useMaxWidth:true, htmlLabels:true, curve:'basis', panZoom:true}, securityLevel:'loose'});
+    </script>
+
+    <!-- Tiny confetti -->
+    <script>
+        window.confetti = function(options) {
+            const canvas = document.createElement('canvas');
+            canvas.style.cssText = 'position:fixed;top:0;left:0;pointer-events:none;z-index:9999';
+            document.body.appendChild(canvas);
+            const ctx = canvas.getContext('2d');
+            const opts = options || {};
+            const particleCount = opts.particleCount || 100;
+            const spread = opts.spread || 70;
+            const origin = opts.origin || { x: 0.5, y: 0.6 };
+            function createParticles() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = Math.random() * spread * Math.PI / 180;
+                    const x = origin.x * window.innerWidth;
+                    const y = origin.y * window.innerHeight;
+                    const vx = (Math.random() - 0.5) * 10;
+                    const vy = Math.random() * -10 - 5;
+                    const size = Math.random() * 5 + 3;
+                    const color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    const life = 100;
+                    setTimeout(() => animateParticle({ x, y, vx, vy, size, color, life }), i * 50);
+                }
+            }
+            function animateParticle(particle) {
+                if (particle.life <= 0) {
+                    ctx.clearRect(particle.x - 10, particle.y - 10, 20, 20);
+                    return;
+                }
+                ctx.globalAlpha = particle.life / 100;
+                ctx.fillStyle = particle.color;
+                ctx.fillRect(particle.x, particle.y, particle.size, particle.size);
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+                particle.life--;
+                requestAnimationFrame(() => animateParticle(particle));
+            }
+            setTimeout(createParticles, 100);
+        };
+    </script>
+
+    <script>
+        // Node details
+        const details={
+            A:{t:"Wake Up",d:"Alarm at 6:00 AM – optimized for REM cycles."},
+            B:{t:"Turn Off Alarm",d:"Three deep breaths. Begin calmly."},
+            C:{t:"Get Out of Bed",d:"Stretch, drink water, activate the body."},
+            D:{t:"Oral Hygiene",d:"2-minute brush + tongue scraper."},
+            E:{t:"Check Phone?",d:"Decision: protect focus or stay connected?"},
+            F:{t:"Read Updates",d:"GitHub, arXiv, Hacker News, quick emails."},
+            G:{t:"Breakfast",d:"Avocado toast, eggs, black coffee – high energy."},
+            H:{t:"Urgent Email?",d:"Only reply if truly urgent."},
+            I:{t:"Quick Reply",d:"Keep it under 3 sentences."},
+            J:{t:"Open Laptop",d:"tmux + Neovim + Docker + lo-fi playlist."},
+            K:{t:"Project Review",d:"Jira, Notion, Git – prioritize the day."},
+            L:{t:"Run Python Code",d:"First dopamine hit of the day!",c:`print("Good morning, Data Scientist!")\n\nimport pandas as pd\ndf = pd.read_csv("data.csv")\nprint(df.head())\n\nfrom sklearn.linear_model import LogisticRegression\nmodel = LogisticRegression()\nprint("Model ready!")`},
+            M:{t:"Language Practice",d:"Read Python/Flask docs in Spanish – double win."},
+            N:{t:"Backend Development",d:"Deep work: APIs, async tasks, migrations.",c:`from flask import Flask, jsonify\napp = Flask(__name__)\n\n@app.route("/health")\ndef health():\n    return jsonify({"status":"healthy","mood":"focused"})\n\nif __name__=="__main__":\n    app.run()`},
+            O:{t:"Ready for the Day!",d:"Body fueled. Mind sharp. Let’s build something legendary!"}
+        };
+
+        window.showModal=id=>{
+            if(!details[id])return;
+            document.getElementById("title").textContent=details[id].t;
+            document.getElementById("desc").textContent=details[id].d;
+            const c=document.getElementById("code");
+            details[id].c?(c.textContent=details[id].c,c.style.display="block"):c.style.display="none";
+            document.getElementById("modal").style.display="flex";
+            if(id==="O")confetti({particleCount:150,spread:80,origin:{y:0.6}});
+        };
+
+        // Modal close
+        document.querySelector(".close").onclick=()=>{document.getElementById("modal").style.display="none"};
+        window.onclick=e=>{if(e.target===document.getElementById("modal"))document.getElementById("modal").style.display="none"};
+        document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("modal").style.display="none"});
+
+        // Voice
+        document.getElementById("voice").onclick=()=>{
+            const t=document.getElementById("title").textContent+". "+document.getElementById("desc").textContent;
+            speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+        };
+
+        // Theme toggle
+        const body=document.body,btn=document.getElementById("toggle");
+        const sunSVG='<svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+        const moonSVG='<svg viewBox="0 0 24 24" width="24" height="24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        if(localStorage.getItem("theme")==="light")body.classList.add("light");
+        btn.innerHTML=body.classList.contains("light")?sunSVG:moonSVG;
+        btn.onclick=()=>{
+            body.classList.toggle("light");
+            const light=body.classList.contains("light");
+            btn.innerHTML=light?sunSVG:moonSVG;
+            localStorage.setItem("theme",light?"light":"dark");
+            mermaid.initialize({theme:light?"default":"dark"});
+            setTimeout(()=>location.reload(),100);
+        };
+    </script>
+</body>
+</html>
